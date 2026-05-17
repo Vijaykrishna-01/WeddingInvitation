@@ -1,0 +1,92 @@
+---
+const images = [
+  {
+    src: "https://images.pexels.com/photos/4545092/pexels-photo-4545092.jpeg?auto=compress&cs=tinysrgb&w=800&q=80",
+    alt: "Wedding ceremony",
+    class: "md:col-span-2 md:row-span-2",
+    height: "h-72 md:h-full",
+  },
+  {
+    src: "https://images.pexels.com/photos/29318661/pexels-photo-29318661.jpeg?auto=compress&cs=tinysrgb&w=800&q=80",
+    alt: "Couple portrait",
+    class: "",
+    height: "h-48 md:h-56",
+  },
+  {
+    src: "https://images.pexels.com/photos/35864519/pexels-photo-35864519.jpeg?auto=compress&cs=tinysrgb&w=800&q=80",
+    alt: "Wedding decoration",
+    class: "",
+    height: "h-48 md:h-56",
+  },
+  {
+    src: "https://images.pexels.com/photos/27687900/pexels-photo-27687900.jpeg?auto=compress&cs=tinysrgb&w=800&q=80",
+    alt: "Wedding moments",
+    class: "md:col-span-2",
+    height: "h-56 md:h-64",
+  },
+  {
+    src: "https://images.pexels.com/photos/36114788/pexels-photo-36114788.jpeg?auto=compress&cs=tinysrgb&w=800&q=80",
+    alt: "Bride details",
+    class: "",
+    height: "h-56 md:h-64",
+  },
+  {
+    src: "https://images.pexels.com/photos/36988586/pexels-photo-36988586.jpeg?auto=compress&cs=tinysrgb&w=800&q=80",
+    alt: "Wedding celebration",
+    class: "",
+    height: "h-56 md:h-64",
+  },
+];
+---
+
+<section id="gallery-section" class="py-32 relative" style="background: #0a0804;">
+  <div class="container mx-auto px-6 max-w-7xl">
+    <!-- Heading -->
+    <div class="text-center mb-16 section-heading">
+      <p class="font-sans text-xs tracking-[0.5em] text-gold-500 uppercase mb-4">Captured Moments</p>
+      <h2 class="font-display" style="font-size: clamp(2.5rem, 6vw, 5rem); color: var(--ivory); font-weight: 300; line-height: 1.1;">
+        A <em class="text-gold-gradient" style="font-style: italic;">Glimpse</em> of Us
+      </h2>
+      <div class="divider-gold max-w-48 mx-auto mt-6">
+        <span class="ornament text-sm">✦</span>
+      </div>
+    </div>
+
+    <!-- Masonry grid -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-3 md:gap-4" style="grid-auto-rows: 56px;">
+      {images.map((img, i) => (
+        <div
+          class={`gallery-item group relative overflow-hidden ${img.class}`}
+          style={i === 0 ? 'grid-row: span 6;' : i === 3 ? 'grid-row: span 4;' : 'grid-row: span 4;'}
+        >
+          <img
+            src={img.src}
+            alt={img.alt}
+            class="w-full h-full object-cover"
+            loading="lazy"
+          />
+
+          <!-- Overlay -->
+          <div class="overlay"></div>
+
+          <!-- Gold frame on hover -->
+          <div class="absolute inset-0 border border-gold-500/0 group-hover:border-gold-500/25 transition-all duration-700"></div>
+
+          <!-- Zoom icon -->
+          <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+            <div class="w-10 h-10 rounded-full border border-gold-500/60 flex items-center justify-center" style="background: rgba(10,8,4,0.5);">
+              <svg class="w-4 h-4 text-gold-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <!-- Bottom note -->
+    <p class="text-center font-display italic text-ivory/30 mt-12 text-lg">
+      More moments to be captured, more memories to be made.
+    </p>
+  </div>
+</section>

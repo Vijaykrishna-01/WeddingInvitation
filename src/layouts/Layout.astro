@@ -1,0 +1,76 @@
+---
+export interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { 
+  title = "Arjun & Priya — Wedding Invitation",
+  description = "Join us to celebrate the union of Arjun Sharma & Priya Mehta. December 12, 2025 — The Leela Palace, Mumbai."
+} = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content={description} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:image" content="https://images.pexels.com/photos/4545092/pexels-photo-4545092.jpeg" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <title>{title}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+</head>
+<body>
+  <!-- Custom cursor -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-follower" id="cursorFollower"></div>
+
+  <!-- Scroll progress -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- Loading screen -->
+  <div class="loading-screen" id="loadingScreen">
+    <div class="loading-mandala"></div>
+    <div style="margin-top: 2rem; text-align: center;">
+      <p class="text-gold-gradient" style="font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-style: italic; letter-spacing: 0.3em;">
+        Arjun & Priya
+      </p>
+      <p style="color: rgba(212,168,71,0.5); font-size: 0.75rem; letter-spacing: 0.5em; margin-top: 0.5rem; text-transform: uppercase;">
+        Loading your invitation...
+      </p>
+    </div>
+  </div>
+
+  <!-- Music toggle -->
+  <button class="music-btn" id="musicToggle" aria-label="Toggle background music">
+    <svg id="musicIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#d4a847" stroke-width="1.5">
+      <path d="M9 18V5l12-2v13"/>
+      <circle cx="6" cy="18" r="3"/>
+      <circle cx="18" cy="16" r="3"/>
+    </svg>
+  </button>
+
+  <!-- Hidden audio element -->
+  <audio id="bgMusic" loop preload="none">
+    <source src="https://www.soundjay.com/misc/sounds/bell-ringing-05.mp3" type="audio/mpeg" />
+  </audio>
+
+  <main>
+    <slot />
+  </main>
+
+  <script>
+    import '../scripts/main.js';
+  </script>
+</body>
+</html>
+
+<style is:global>
+  @import '../styles/global.css';
+</style>

@@ -1,0 +1,150 @@
+---
+const events = [
+  {
+    name: "Mehendi",
+    date: "December 9, 2025",
+    time: "5:00 PM onwards",
+    venue: "The Garden Pavilion",
+    address: "Sharma Residence, Bandra West",
+    description: "An evening of intricate henna art, folk music, and the sweet fragrance of flowers. Dress in vibrant greens and yellows.",
+    icon: "🌿",
+    color: "from-emerald-900/40 to-emerald-950/80",
+    accent: "#4ade80",
+    pattern: "M10,10 Q20,5 30,10 Q40,15 50,10",
+  },
+  {
+    name: "Haldi",
+    date: "December 10, 2025",
+    time: "10:00 AM onwards",
+    venue: "The Heritage Hall",
+    address: "Mehta Residence, Juhu",
+    description: "A blessed turmeric ceremony filled with laughter, joy, and the golden glow of auspicious traditions. Wear white or yellow.",
+    icon: "☀️",
+    color: "from-amber-900/40 to-amber-950/80",
+    accent: "#fbbf24",
+    pattern: "M5,15 Q15,5 25,15 Q35,25 45,15",
+  },
+  {
+    name: "Wedding",
+    date: "December 12, 2025",
+    time: "9:00 AM — Sacred Vows at 11:00 AM",
+    venue: "The Leela Palace Grand Ballroom",
+    address: "Sahar Road, Andheri East, Mumbai",
+    description: "The sacred union. An intimate ceremony under the mandap as two souls become one, witnessed by those they love most.",
+    icon: "✦",
+    color: "from-maroon/50 to-maroon-dark/80",
+    accent: "#d4a847",
+    isMain: true,
+    pattern: "M0,10 L50,10 M25,0 L25,20",
+  },
+  {
+    name: "Reception",
+    date: "December 12, 2025",
+    time: "7:00 PM — Celebration Begins",
+    venue: "The Leela Palace Ballroom",
+    address: "Sahar Road, Andheri East, Mumbai",
+    description: "An evening of fine dining, dancing, and celebrating the newly married couple. Black tie optional. Let the celebration begin.",
+    icon: "★",
+    color: "from-indigo-900/40 to-indigo-950/80",
+    accent: "#a78bfa",
+    pattern: "M10,20 Q25,5 40,20 Q55,35 70,20",
+  },
+];
+---
+
+<section id="events-section" class="py-32 relative" style="background: #0a0804;">
+  <div class="ambient-glow w-[500px] h-[500px] bg-gold-600/5 top-0 right-0"></div>
+
+  <div class="container mx-auto px-6 max-w-7xl">
+    <!-- Heading -->
+    <div class="text-center mb-20 section-heading">
+      <p class="font-sans text-xs tracking-[0.5em] text-gold-500 uppercase mb-4">Save the Dates</p>
+      <h2 class="font-display" style="font-size: clamp(2.5rem, 6vw, 5rem); color: var(--ivory); font-weight: 300; line-height: 1.1;">
+        The <em class="text-gold-gradient" style="font-style: italic;">Celebrations</em>
+      </h2>
+      <div class="divider-gold max-w-48 mx-auto mt-6">
+        <span class="ornament text-sm">✦</span>
+      </div>
+      <p class="font-body text-ivory/40 mt-6 text-lg max-w-lg mx-auto">
+        Four days of joy, tradition, and memories that will last a lifetime.
+      </p>
+    </div>
+
+    <!-- Event cards grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      {events.map((event, i) => (
+        <div
+          class={`event-card glass-card p-8 md:p-10 relative overflow-hidden group cursor-pointer ${event.isMain ? 'md:col-span-2' : ''}`}
+          style={event.isMain ? '' : ''}
+        >
+          <!-- Background gradient -->
+          <div class={`absolute inset-0 bg-gradient-to-br ${event.color} opacity-60 group-hover:opacity-80 transition-opacity duration-500`}></div>
+
+          <!-- Decorative SVG pattern -->
+          <div class="absolute top-0 right-0 w-40 h-40 opacity-5">
+            <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" class="w-full h-full text-white">
+              <circle cx="50" cy="50" r="48" stroke-width="0.5"/>
+              <circle cx="50" cy="50" r="35" stroke-width="0.5"/>
+              <circle cx="50" cy="50" r="22" stroke-width="0.5"/>
+              <line x1="2" y1="50" x2="98" y2="50" stroke-width="0.5"/>
+              <line x1="50" y1="2" x2="50" y2="98" stroke-width="0.5"/>
+              <line x1="15" y1="15" x2="85" y2="85" stroke-width="0.5"/>
+              <line x1="85" y1="15" x2="15" y2="85" stroke-width="0.5"/>
+            </svg>
+          </div>
+
+          <div class={`relative z-10 ${event.isMain ? 'md:flex md:items-center md:gap-12' : ''}`}>
+            <!-- Icon and name -->
+            <div class={event.isMain ? 'md:w-1/3' : ''}>
+              <div class="flex items-center gap-3 mb-6">
+                <span class="text-2xl">{event.icon}</span>
+                <div class="h-px flex-1 max-w-12" style={`background: linear-gradient(90deg, ${event.accent}, transparent);`}></div>
+              </div>
+              <h3 class="font-display font-light mb-2" style={`font-size: ${event.isMain ? '3.5rem' : '2.2rem'}; line-height: 1; color: var(--ivory);`}>
+                {event.name}
+              </h3>
+              {event.isMain && (
+                <p class="text-gold-gradient font-display text-xl italic mt-2">The Sacred Union</p>
+              )}
+            </div>
+
+            <!-- Details -->
+            <div class={event.isMain ? 'md:w-2/3 md:border-l md:border-gold-500/20 md:pl-12 mt-6 md:mt-0' : 'mt-6'}>
+              <div class="space-y-3 mb-5">
+                <div class="flex items-start gap-3">
+                  <svg class="w-4 h-4 mt-0.5 flex-shrink-0" style={`color: ${event.accent};`} fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                  </svg>
+                  <span class="font-sans text-sm text-ivory/80">{event.date}</span>
+                </div>
+                <div class="flex items-start gap-3">
+                  <svg class="w-4 h-4 mt-0.5 flex-shrink-0" style={`color: ${event.accent};`} fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                  </svg>
+                  <span class="font-sans text-sm text-ivory/80">{event.time}</span>
+                </div>
+                <div class="flex items-start gap-3">
+                  <svg class="w-4 h-4 mt-0.5 flex-shrink-0" style={`color: ${event.accent};`} fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                  </svg>
+                  <div>
+                    <p class="font-sans text-sm text-ivory/80">{event.venue}</p>
+                    <p class="font-sans text-xs text-ivory/40 mt-0.5">{event.address}</p>
+                  </div>
+                </div>
+              </div>
+
+              <p class="font-body text-ivory/55 leading-relaxed text-base">
+                {event.description}
+              </p>
+            </div>
+          </div>
+
+          <!-- Bottom gold line on hover -->
+          <div class="absolute bottom-0 left-0 h-0.5 w-0 group-hover:w-full transition-all duration-700" style={`background: linear-gradient(90deg, ${event.accent}, transparent);`}></div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

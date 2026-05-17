@@ -1,0 +1,136 @@
+---
+---
+<section id="rsvp-section" class="py-32 relative overflow-hidden" style="background: #0a0804;">
+  <!-- Bg image with heavy overlay -->
+  <div class="absolute inset-0">
+    <img
+      src="https://images.pexels.com/photos/36988586/pexels-photo-36988586.jpeg?auto=compress&cs=tinysrgb&w=1920&q=60"
+      alt=""
+      class="w-full h-full object-cover"
+      loading="lazy"
+    />
+    <div class="absolute inset-0" style="background: rgba(10,8,4,0.88);"></div>
+    <div class="absolute inset-0" style="background: radial-gradient(ellipse at center, rgba(107,26,26,0.15) 0%, transparent 70%);"></div>
+  </div>
+
+  <div class="relative z-10 container mx-auto px-6 max-w-2xl">
+    <!-- Heading -->
+    <div class="text-center mb-14 section-heading">
+      <p class="font-sans text-xs tracking-[0.5em] text-gold-500 uppercase mb-4">Join Our Celebration</p>
+      <h2 class="font-display" style="font-size: clamp(2.5rem, 6vw, 4.5rem); color: var(--ivory); font-weight: 300; line-height: 1.1;">
+        RSVP
+      </h2>
+      <p class="font-display italic text-gold-gradient text-2xl mt-2">Please respond by November 30</p>
+      <div class="divider-gold max-w-48 mx-auto mt-6">
+        <span class="ornament text-sm">✦</span>
+      </div>
+      <p class="font-body text-ivory/45 mt-5 text-lg max-w-md mx-auto leading-relaxed">
+        Your presence would be the greatest gift. Please let us know if you'll be joining us.
+      </p>
+    </div>
+
+    <!-- Form -->
+    <form id="rsvp-form" class="glass-card p-8 md:p-12 space-y-6">
+      <!-- Top accent line -->
+      <div class="absolute top-0 left-8 right-8 h-px" style="background: linear-gradient(90deg, transparent, #d4a847, transparent);"></div>
+
+      <!-- Full name -->
+      <div>
+        <label class="block font-sans text-xs tracking-[0.3em] uppercase text-gold-500 mb-2">Full Name</label>
+        <input
+          type="text"
+          class="form-input"
+          placeholder="Your name"
+          required
+        />
+      </div>
+
+      <!-- Email -->
+      <div>
+        <label class="block font-sans text-xs tracking-[0.3em] uppercase text-gold-500 mb-2">Email Address</label>
+        <input
+          type="email"
+          class="form-input"
+          placeholder="your@email.com"
+          required
+        />
+      </div>
+
+      <!-- Guest count -->
+      <div>
+        <label class="block font-sans text-xs tracking-[0.3em] uppercase text-gold-500 mb-2">Number of Guests</label>
+        <select class="form-input" style="appearance: none; background-image: url('data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22rgba(212,168,71,0.6)%22 stroke-width=%221.5%22><path d=%22M19 9l-7 7-7-7%22/></svg>'); background-repeat: no-repeat; background-position: right 16px center; background-size: 16px;">
+          <option value="" style="background: #12100d;">Select guest count</option>
+          <option value="1" style="background: #12100d;">Just me (1 guest)</option>
+          <option value="2" style="background: #12100d;">2 guests</option>
+          <option value="3" style="background: #12100d;">3 guests</option>
+          <option value="4" style="background: #12100d;">4 guests</option>
+          <option value="5+" style="background: #12100d;">5+ guests</option>
+        </select>
+      </div>
+
+      <!-- Attendance -->
+      <div>
+        <label class="block font-sans text-xs tracking-[0.3em] uppercase text-gold-500 mb-3">Events Attending</label>
+        <div class="grid grid-cols-2 gap-3">
+          {['Mehendi', 'Haldi', 'Wedding', 'Reception'].map(event => (
+            <label class="flex items-center gap-3 cursor-pointer group">
+              <div class="relative">
+                <input type="checkbox" class="peer sr-only" name="events" value={event} />
+                <div class="w-5 h-5 border border-gold-500/30 peer-checked:border-gold-500 peer-checked:bg-gold-500/10 transition-all duration-300 flex items-center justify-center">
+                  <svg class="w-3 h-3 text-gold-500 opacity-0 peer-checked:opacity-100 transition-opacity duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                  </svg>
+                </div>
+              </div>
+              <span class="font-body text-ivory/70 group-hover:text-ivory transition-colors">{event}</span>
+            </label>
+          ))}
+        </div>
+      </div>
+
+      <!-- Meal preference -->
+      <div>
+        <label class="block font-sans text-xs tracking-[0.3em] uppercase text-gold-500 mb-3">Meal Preference</label>
+        <div class="flex gap-4">
+          {[
+            { value: 'veg', label: '🌿 Vegetarian' },
+            { value: 'nonveg', label: '🍗 Non-Vegetarian' },
+            { value: 'vegan', label: '🌱 Vegan' },
+          ].map(opt => (
+            <label class="flex-1 cursor-pointer">
+              <input type="radio" name="meal" value={opt.value} class="peer sr-only" />
+              <div class="py-3 px-3 border border-gold-500/20 peer-checked:border-gold-500/60 peer-checked:bg-gold-500/5 text-center font-body text-sm text-ivory/60 peer-checked:text-ivory transition-all duration-300 hover:border-gold-500/40">
+                {opt.label}
+              </div>
+            </label>
+          ))}
+        </div>
+      </div>
+
+      <!-- Message -->
+      <div>
+        <label class="block font-sans text-xs tracking-[0.3em] uppercase text-gold-500 mb-2">Message for the Couple (Optional)</label>
+        <textarea
+          class="form-input"
+          rows="4"
+          placeholder="Share your wishes, a memory, or a blessing..."
+          style="resize: none;"
+        ></textarea>
+      </div>
+
+      <!-- Submit -->
+      <button
+        type="submit"
+        class="w-full py-4 font-sans text-xs tracking-[0.4em] uppercase text-luxury-black font-medium transition-all duration-500 hover:shadow-2xl hover:scale-[1.02] active:scale-[0.98]"
+        style="background: linear-gradient(135deg, #d4a847 0%, #f5d78e 50%, #b8860b 100%);"
+      >
+        Confirm My Attendance
+      </button>
+
+      <p class="text-center font-body text-ivory/30 text-sm italic">
+        We await your presence with joy and love.
+      </p>
+    </form>
+  </div>
+</section>

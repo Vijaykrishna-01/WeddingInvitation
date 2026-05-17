@@ -1,0 +1,103 @@
+---
+const stories = [
+  {
+    year: "2019",
+    title: "The First Meeting",
+    text: "Two strangers at a college cultural fest, a borrowed pen, and a smile that would change everything. Neither knew then that fate had already begun weaving their story.",
+    icon: "✦",
+    image: "https://images.pexels.com/photos/29318661/pexels-photo-29318661.jpeg?auto=compress&cs=tinysrgb&w=800&q=80",
+  },
+  {
+    year: "2020",
+    title: "Falling in Love",
+    text: "Slow mornings, long calls, and the quiet realization that home is not a place — it's a person. Through a difficult world, they found warmth in each other.",
+    icon: "♥",
+    image: "https://images.pexels.com/photos/35864519/pexels-photo-35864519.jpeg?auto=compress&cs=tinysrgb&w=800&q=80",
+  },
+  {
+    year: "2022",
+    title: "Adventures Together",
+    text: "From moonlit beaches to misty mountain drives, every journey became a chapter. They laughed, argued, made up, and grew — together, always.",
+    icon: "◆",
+    image: "https://images.pexels.com/photos/27687900/pexels-photo-27687900.jpeg?auto=compress&cs=tinysrgb&w=800&q=80",
+  },
+  {
+    year: "2024",
+    title: "He Asked, She Said Yes",
+    text: "Under a sky full of stars, with trembling hands and the world holding its breath, he knelt. She whispered yes before he could finish the question.",
+    icon: "★",
+    image: "https://images.pexels.com/photos/36114788/pexels-photo-36114788.jpeg?auto=compress&cs=tinysrgb&w=800&q=80",
+  },
+];
+---
+
+<section id="story-section" class="py-32 relative" style="background: linear-gradient(180deg, #0a0804 0%, #12100d 50%, #0a0804 100%);">
+  <!-- Background decoration -->
+  <div class="ambient-glow w-[600px] h-[600px] bg-maroon/10 top-1/4 left-1/2 -translate-x-1/2"></div>
+
+  <div class="container mx-auto px-6 max-w-6xl">
+    <!-- Section heading -->
+    <div class="text-center mb-24 section-heading">
+      <p class="font-sans text-xs tracking-[0.5em] text-gold-500 uppercase mb-4">Chapter One</p>
+      <h2 class="font-display" style="font-size: clamp(2.5rem, 6vw, 5rem); color: var(--ivory); font-weight: 300; line-height: 1.1;">
+        Our Love <em class="text-gold-gradient" style="font-style: italic;">Story</em>
+      </h2>
+      <div class="divider-gold max-w-48 mx-auto mt-6">
+        <span class="ornament text-sm">✦</span>
+      </div>
+    </div>
+
+    <!-- Timeline -->
+    <div class="relative">
+      <!-- Center line -->
+      <div class="absolute left-1/2 top-0 bottom-0 w-px hidden md:block" style="background: linear-gradient(to bottom, transparent, rgba(212,168,71,0.3) 10%, rgba(212,168,71,0.3) 90%, transparent);">
+        <div id="timeline-line" class="w-full h-full" style="background: inherit;"></div>
+      </div>
+
+      <!-- Story cards -->
+      <div class="space-y-16 md:space-y-24">
+        {stories.map((story, i) => (
+          <div class={`story-card flex flex-col ${i % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'} items-center gap-8 md:gap-16`}>
+            <!-- Image side -->
+            <div class="w-full md:w-5/12 group">
+              <div class="relative overflow-hidden" style="border-radius: 2px;">
+                <img
+                  src={story.image}
+                  alt={story.title}
+                  class="w-full h-64 md:h-80 object-cover transition-transform duration-700 group-hover:scale-105"
+                  loading="lazy"
+                />
+                <div class="absolute inset-0" style="background: linear-gradient(to top, rgba(10,8,4,0.7) 0%, transparent 60%);"></div>
+                <!-- Year badge -->
+                <div class="absolute bottom-4 left-4">
+                  <span class="font-display text-gold-gradient text-2xl font-light">{story.year}</span>
+                </div>
+                <!-- Gold border on hover -->
+                <div class="absolute inset-0 border border-gold-500/0 group-hover:border-gold-500/30 transition-all duration-500"></div>
+              </div>
+            </div>
+
+            <!-- Center dot -->
+            <div class="hidden md:flex flex-col items-center">
+              <div class="w-10 h-10 rounded-full border border-gold-500/40 flex items-center justify-center glass-card">
+                <span class="text-gold-500 text-xs">{story.icon}</span>
+              </div>
+            </div>
+
+            <!-- Text side -->
+            <div class={`w-full md:w-5/12 ${i % 2 === 0 ? 'md:text-left' : 'md:text-right'}`}>
+              <p class="font-sans text-xs tracking-[0.4em] text-gold-500 uppercase mb-3">{story.year}</p>
+              <h3 class="font-display text-2xl md:text-3xl text-ivory font-light mb-4" style="line-height: 1.2;">
+                {story.title}
+              </h3>
+              <div class={`w-12 h-px mb-4 ${i % 2 === 0 ? '' : 'md:ml-auto'}`} style="background: linear-gradient(90deg, #d4a847, transparent);"></div>
+              <p class="font-body text-ivory/60 leading-relaxed text-base md:text-lg">
+                {story.text}
+              </p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
