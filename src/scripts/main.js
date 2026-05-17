@@ -1,9 +1,8 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { TextPlugin } from 'gsap/TextPlugin';
 import Lenis from 'lenis';
 
-gsap.registerPlugin(ScrollTrigger, TextPlugin);
+gsap.registerPlugin(ScrollTrigger);
 
 // ─── Lenis Smooth Scroll ─────────────────────────────────────────────────────
 let lenis;
@@ -205,13 +204,18 @@ function initEventsAnimations() {
 
 // ─── Countdown Timer ──────────────────────────────────────────────────────────
 function initCountdown() {
-  const wedding = new Date('2026 -12-12T09:00:00');
+  const weddingTimestamp = Date.parse('2026-12-12T09:00:00+05:30');
+  if (Number.isNaN(weddingTimestamp)) return;
+
+  const wedding = new Date(weddingTimestamp);
+  let intervalId;
 
   function update() {
     const now = new Date();
     const diff = wedding - now;
 
     if (diff <= 0) {
+      clearInterval(intervalId);
       document.getElementById('countdown-container')?.remove();
       return;
     }
@@ -233,7 +237,7 @@ function initCountdown() {
   }
 
   update();
-  setInterval(update, 1000);
+  intervalId = window.setInterval(update, 1000);
 
   // Animate in
   gsap.fromTo('#countdown-container',
