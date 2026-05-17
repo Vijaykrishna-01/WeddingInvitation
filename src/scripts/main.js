@@ -205,7 +205,7 @@ function initEventsAnimations() {
 
 // ─── Countdown Timer ──────────────────────────────────────────────────────────
 function initCountdown() {
-  const wedding = new Date('2025-12-12T09:00:00');
+  const wedding = new Date('2026 -12-12T09:00:00');
 
   function update() {
     const now = new Date();
