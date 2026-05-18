@@ -2,12 +2,29 @@
 export interface Props {
   title?: string;
   description?: string;
+  ogImage?: string;
+  pagePath?: string;
 }
 
-const { 
-  title = " — Wedding Invitation",
-  description = "Join us to celebrate the union of Michael Johnson & Sara Williams. December 12, 2026  — The Leela Palace, Kerala."
+const siteUrl =
+  Astro.site?.toString().replace(/\/$/, "") ||
+  import.meta.env.PUBLIC_SITE_URL?.replace(/\/$/, "") ||
+  "";
+
+const {
+  title = "Wedding Invitation",
+  description = "Join us to celebrate the union of Michael Johnson & Sara Williams on December 12, 2026 at The Crown Plaza, Kerala.",
+  ogImage = "/preview.jpg",
+  pagePath = "/",
 } = Astro.props;
+
+const pageUrl = siteUrl ? `${siteUrl}${pagePath}` : pagePath;
+const ogImageUrl =
+  ogImage.startsWith("http://") || ogImage.startsWith("https://")
+    ? ogImage
+    : siteUrl
+      ? `${siteUrl}${ogImage}`
+      : ogImage;
 ---
 
 <!DOCTYPE html>
@@ -16,11 +33,18 @@ const {
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content={description} />
+  <link rel="canonical" href={pageUrl} />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
-  <meta property="og:image" content="https://images.pexels.com/photos/4545092/pexels-photo-4545092.jpeg" />
+  <meta property="og:image" content={ogImageUrl} />
+  <meta property="og:url" content={pageUrl} />
   <meta property="og:type" content="website" />
+  <meta property="og:site_name" content={title} />
+  <meta property="og:image:alt" content={title} />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={ogImageUrl} />
   <title>{title}</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
