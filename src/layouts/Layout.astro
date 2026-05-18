@@ -14,7 +14,7 @@ const siteUrl =
 const {
   title = "Wedding Invitation",
   description = "Join us to celebrate the union of Michael Johnson & Sara Williams on December 12, 2026 at The Crown Plaza, Kerala.",
-  ogImage = "/preview.jpg",
+  ogImage = "/preview.jpeg",
   pagePath = "/",
 } = Astro.props;
 
@@ -37,6 +37,7 @@ const ogImageUrl =
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
   <meta property="og:image" content={ogImageUrl} />
+  <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:url" content={pageUrl} />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content={title} />
